@@ -2,81 +2,182 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Esha Bot management dashboard">
-    <meta name="theme-color" content="#f4f6f1">
-    <meta name="robots" content="noindex, nofollow">
-    <title>Esha Bot Management</title>
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%231ba97b'/%3E%3C/svg%3E">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="/dashboard.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="description" content="Esha Bot control center — bot fleet, command library, event handlers and tokens.">
+    <meta name="theme-color" content="#eef3f9" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#070c15" media="(prefers-color-scheme: dark)">
+    <title>Esha Bot · Control Center</title>
+    <link rel="stylesheet" href="common.css">
+    <link rel="stylesheet" href="dashboard.css">
 </head>
 <body class="dashboard-page">
-    <div id="loader" class="dashboard-loader" role="status" aria-live="polite">
-        <span class="dashboard-loader-spinner" aria-hidden="true"></span>
-        <p>Loading management page…</p>
-    </div>
+    <svg class="sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+        <symbol id="i-robot" viewBox="0 0 24 24"><rect x="3.5" y="8.5" width="17" height="11" rx="3.2"/><path d="M12 8.5V5.2"/><circle cx="12" cy="3.8" r="1.3"/><path d="M8.6 13.2h.01M15.4 13.2h.01"/><path d="M9.5 16.4h5"/></symbol>
+        <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3.2" y="3.2" width="7.4" height="7.4" rx="2"/><rect x="13.4" y="3.2" width="7.4" height="7.4" rx="2"/><rect x="3.2" y="13.4" width="7.4" height="7.4" rx="2"/><rect x="13.4" y="13.4" width="7.4" height="7.4" rx="2"/></symbol>
+        <symbol id="i-terminal" viewBox="0 0 24 24"><rect x="3" y="4.2" width="18" height="15.6" rx="3.2"/><path d="M7.4 9.6 10.4 12l-3 2.4"/><path d="M13 15.2h4"/></symbol>
+        <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13.2 3 5.6 13.6h5.2L10 21l7.6-10.6h-5.2L13.2 3Z"/></symbol>
+        <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8.4" cy="8.4" r="3.8"/><path d="m11.2 11.2 8 8"/><path d="m16.6 16.6 1.8-1.8"/><path d="m14.2 14.2 1.8-1.8"/></symbol>
+        <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.6"/><path d="m15.8 15.8 4.4 4.4"/></symbol>
+        <symbol id="i-x" viewBox="0 0 24 24"><path d="M6.4 6.4 17.6 17.6"/><path d="M17.6 6.4 6.4 17.6"/></symbol>
+        <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9.4 5.8 6.2 6.2-6.2 6.2"/></symbol>
+        <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4.6" y="10.4" width="14.8" height="10.2" rx="2.8"/><path d="M8.2 10.4V7.2a3.8 3.8 0 0 1 7.6 0v3.2"/><path d="M12 14.6v2.2"/></symbol>
+        <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5.2v13.6"/><path d="M5.2 12h13.6"/></symbol>
+        <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.6 4.6 4.6L19 7.2"/></symbol>
+        <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.8" y="8.8" width="11.6" height="11.6" rx="2.8"/><path d="M15.2 8.8V6.6A2.6 2.6 0 0 0 12.6 4H6.6A2.6 2.6 0 0 0 4 6.6v6a2.6 2.6 0 0 0 2.6 2.6h2.2"/></symbol>
+        <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7.2h16"/><path d="M9.4 7.2V5.4h5.2v1.8"/><path d="m6.6 7.2 1 12a2 2 0 0 0 2 1.8h4.8a2 2 0 0 0 2-1.8l1-12"/></symbol>
+        <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.8"/><path d="M12 11.2v5.4"/><path d="M12 7.9h.01"/></symbol>
+        <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3.2 19 6v6.1c0 4.2-2.9 7.6-7 8.7-4.1-1.1-7-4.5-7-8.7V6l7-2.8Z"/><path d="m9.4 12 1.9 1.9 3.4-3.6"/></symbol>
+        <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.4-5.7"/><path d="M20 4.4V10h-5.6"/></symbol>
+        <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 4.2 20.6 19H3.4L12 4.2Z"/><path d="M12 9.8v4.4"/><path d="M12 17h.01"/></symbol>
+        <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><path d="M12 7.4V12l3.2 2"/></symbol>
+        <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="6.2" y="6.2" width="11.6" height="11.6" rx="2.6"/><rect x="10.2" y="10.2" width="3.6" height="3.6" rx="1"/><path d="M9.6 3.4v2.8M14.4 3.4v2.8M9.6 17.8v2.8M14.4 17.8v2.8M3.4 9.6h2.8M3.4 14.4h2.8M17.8 9.6h2.8M17.8 14.4h2.8"/></symbol>
+        <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20.2S4.8 15.8 4.8 10.8A4.2 4.2 0 0 1 12 7.7a4.2 4.2 0 0 1 7.2 3.1c0 5-7.2 9.4-7.2 9.4Z"/></symbol>
+        <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 8h9.2"/><path d="M18 8h2"/><circle cx="15.6" cy="8" r="2.2"/><path d="M4 16h3.4"/><path d="M12.2 16H20"/><circle cx="9.8" cy="16" r="2.2"/></symbol>
+        <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><path d="M3.4 12h17.2"/><path d="M12 3.4c2.4 2.4 3.6 5.4 3.6 8.6S14.4 18.2 12 20.6c-2.4-2.4-3.6-5.4-3.6-8.6S9.6 5.8 12 3.4Z"/></symbol>
+        <symbol id="i-hash" viewBox="0 0 24 24"><path d="M4.6 9.2h14.8"/><path d="M4.6 14.8h14.8"/><path d="m10 4.4-2 15.2"/><path d="m16 4.4-2 15.2"/></symbol>
+        <symbol id="i-gamepad" viewBox="0 0 24 24"><rect x="2.8" y="7.6" width="18.4" height="10.2" rx="5"/><path d="M7.6 10.6v3.6M5.8 12.4h3.6"/><path d="M15.6 11.6h.01M17.8 13.8h.01"/></symbol>
+        <symbol id="i-wallet" viewBox="0 0 24 24"><rect x="3" y="6.4" width="18" height="12.4" rx="3.2"/><path d="M3 10.6h18"/><circle cx="17" cy="14.8" r="1.1"/></symbol>
+        <symbol id="i-wrench" viewBox="0 0 24 24"><path d="m14.6 4.6 4.8 4.8a4 4 0 0 1-5.2 5.2l-5.4 5.4a2.2 2.2 0 0 1-3.2 0l-1.4-1.4a2.2 2.2 0 0 1 0-3.2l5.4-5.4a4 4 0 0 1 5-5.4Z"/><circle cx="16.4" cy="7.6" r="1.1"/></symbol>
+        <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8.2" r="3.4"/><path d="M3.4 19.4a5.6 5.6 0 0 1 11.2 0"/><path d="M16.2 5.4a3.2 3.2 0 0 1 0 5.8"/><path d="M17.4 19.4a5.2 5.2 0 0 0-2-4"/></symbol>
+        <symbol id="i-code" viewBox="0 0 24 24"><path d="m9 7.8-4.4 4.2L9 16.2"/><path d="m15 7.8 4.4 4.2-4.4 4.2"/></symbol>
+        <symbol id="i-link" viewBox="0 0 24 24"><path d="M10.6 13.4a4 4 0 0 0 5.6 0l2.2-2.2a4 4 0 0 0-5.6-5.6L11.6 6.8"/><path d="M13.4 10.6a4 4 0 0 0-5.6 0l-2.2 2.2a4 4 0 0 0 5.6 5.6l1.2-1.2"/></symbol>
+        <symbol id="i-power" viewBox="0 0 24 24"><path d="M12 4v7"/><path d="M7.4 7.2a6.6 6.6 0 1 0 9.2 0"/></symbol>
+        <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="4.6" width="18" height="14.8" rx="3"/><circle cx="8.4" cy="9.8" r="1.6"/><path d="m4 17.4 5.4-5.2 3.4 3.4 3-2.6 4.2 4.4"/></symbol>
+        <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="m12 3.4 1.7 4.5 4.5 1.7-4.5 1.7L12 15.8l-1.7-4.5L5.8 9.6l4.5-1.7L12 3.4Z"/><path d="m18 15 .9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9.9-2.1Z"/></symbol>
+        <symbol id="i-inbox" viewBox="0 0 24 24"><path d="M4 13.2h4l1.6 3h4.8l1.6-3h4"/><path d="m4 13.2 2.6-7.4h10.8L20 13.2v5.2a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-5.2Z"/></symbol>
+    </svg>
 
-    <div class="ri-dashboard">
-        <header class="ri-topbar">
-            <div class="ri-topbar-inner">
-                <a class="ri-brand" href="/dashboard.html" aria-label="Esha Bot dashboard">
-                    <span class="ri-brand-mark" aria-hidden="true"><i class="fas fa-robot"></i></span>
-                    <span>Esha <b>Bot</b></span>
+    <a class="skip-link" href="#mainContent">Skip to content</a>
+
+    <header class="topbar">
+        <div class="topbar-inner">
+            <a class="brand" href="index.html?page=dashboard" data-page="dashboard" aria-label="Esha Bot dashboard">
+                <span class="brand-mark" aria-hidden="true"><svg class="icon"><use href="#i-robot"></use></svg></span>
+                <span class="brand-copy">
+                    <strong>Esha Bot</strong>
+                    <small>SIFAT BOT · CONTROL CENTER</small>
+                </span>
+            </a>
+
+            <nav class="tabs nav-desktop" aria-label="Control center sections">
+                <a class="tab nav-link" data-page="dashboard" href="index.html?page=dashboard">
+                    <svg class="icon" aria-hidden="true"><use href="#i-grid"></use></svg><span>Dashboard</span>
                 </a>
+                <a class="tab nav-link" data-page="commands" href="index.html?page=commands">
+                    <svg class="icon" aria-hidden="true"><use href="#i-terminal"></use></svg><span>Commands</span>
+                </a>
+                <a class="tab nav-link" data-page="events" href="index.html?page=events">
+                    <svg class="icon" aria-hidden="true"><use href="#i-bolt"></use></svg><span>Events</span>
+                </a>
+                <a class="tab nav-link" data-page="tokens" href="index.html?page=tokens">
+                    <svg class="icon" aria-hidden="true"><use href="#i-key"></use></svg><span>Tokens</span>
+                </a>
+            </nav>
 
-                <nav class="ri-desktop-nav" aria-label="Management">
-                    <a class="ri-nav-link nav-link" href="/dashboard.html" data-page="dashboard">
-                        <i class="fas fa-house" aria-hidden="true"></i><span>Dashboard</span>
-                    </a>
-                    <a class="ri-nav-link nav-link" href="/commands.html" data-page="commands">
-                        <i class="fas fa-terminal" aria-hidden="true"></i><span>Commands</span>
-                    </a>
-                    <a class="ri-nav-link nav-link" href="/events.html" data-page="events">
-                        <i class="fas fa-bolt" aria-hidden="true"></i><span>Events</span>
-                    </a>
-                    <a class="ri-nav-link nav-link" href="/tokens.html" data-page="tokens">
-                        <i class="fas fa-key" aria-hidden="true"></i><span>Bot Tokens</span>
-                    </a>
-                </nav>
+            <p class="topbar-status" role="status" aria-live="polite">
+                <span class="live-dot is-waiting" id="statusDot" aria-hidden="true"></span>
+                <span id="statusText">Connecting…</span>
+            </p>
+        </div>
+    </header>
 
-            </div>
-        </header>
+    <main id="mainContent" class="shell" tabindex="-1"></main>
 
-        <main id="mainContent" class="ri-main" aria-labelledby="pageTitle"></main>
+    <nav class="tabbar nav-mobile" aria-label="Control center sections">
+        <a class="tab nav-link" data-page="dashboard" href="index.html?page=dashboard">
+            <svg class="icon" aria-hidden="true"><use href="#i-grid"></use></svg><span>Deck</span>
+        </a>
+        <a class="tab nav-link" data-page="commands" href="index.html?page=commands">
+            <svg class="icon" aria-hidden="true"><use href="#i-terminal"></use></svg><span>Commands</span>
+        </a>
+        <a class="tab nav-link" data-page="events" href="index.html?page=events">
+            <svg class="icon" aria-hidden="true"><use href="#i-bolt"></use></svg><span>Events</span>
+        </a>
+        <a class="tab nav-link" data-page="tokens" href="index.html?page=tokens">
+            <svg class="icon" aria-hidden="true"><use href="#i-key"></use></svg><span>Tokens</span>
+        </a>
+    </nav>
 
-        <nav class="ri-mobile-nav" aria-label="Management">
-            <a class="ri-mobile-nav-item nav-link" href="/dashboard.html" data-page="dashboard">
-                <i class="fas fa-house" aria-hidden="true"></i><span>Dashboard</span>
-            </a>
-            <a class="ri-mobile-nav-item nav-link" href="/commands.html" data-page="commands">
-                <i class="fas fa-terminal" aria-hidden="true"></i><span>Commands</span>
-            </a>
-            <a class="ri-mobile-nav-item nav-link" href="/events.html" data-page="events">
-                <i class="fas fa-bolt" aria-hidden="true"></i><span>Events</span>
-            </a>
-            <a class="ri-mobile-nav-item nav-link" href="/tokens.html" data-page="tokens">
-                <i class="fas fa-key" aria-hidden="true"></i><span>Tokens</span>
-            </a>
-        </nav>
-    </div>
-
-    <script src="/common.js"></script>
+    <script src="common.js"></script>
     <script>
-        const page = window.location.pathname.replace(/\.html$/, '').replace('/', '') || 'dashboard';
+        const requestedPage = new URLSearchParams(window.location.search).get('page');
+        const pathPage = window.location.pathname.replace(/\.html$/, '').replace('/', '');
+        const page = ['dashboard', 'commands', 'events', 'tokens'].includes(requestedPage)
+            ? requestedPage
+            : (['dashboard', 'commands', 'events', 'tokens'].includes(pathPage) ? pathPage : 'dashboard');
+
         const pageDetails = {
-            dashboard: { title: 'Dashboard', eyebrow: 'YOUR WORKSPACE', note: 'Telegram bot overview' },
-            commands: { title: 'Commands', eyebrow: 'BOT LIBRARY', note: 'Browse and search registered commands' },
-            events: { title: 'Events', eyebrow: 'AUTOMATIONS', note: 'See the event handlers currently loaded' },
-            tokens: { title: 'Bot Tokens', eyebrow: 'BOT INSTANCES', note: 'Manage connected Telegram bots' }
+            dashboard: {
+                eyebrow: 'SIFAT BOT · CONTROL CENTER',
+                title: 'Dashboard',
+                description: 'Bots, commands, event handlers and memory for this host — refreshed on every load.'
+            },
+            commands: {
+                eyebrow: 'COMMAND DECK',
+                title: 'Commands',
+                description: 'Every command in one frosted pane. Search by name or alias, filter by category, and check which ones need a live network call.'
+            },
+            events: {
+                eyebrow: 'EVENT HANDLERS',
+                title: 'Events',
+                description: 'The Telegram updates this bot acts on, grouped by handler type.'
+            },
+            tokens: {
+                eyebrow: 'BOT INSTANCES',
+                title: 'Bot tokens',
+                description: 'Add, inspect and remove the Telegram bot tokens this process runs.'
+            }
         };
+
+        const categoryIcons = {
+            games: 'i-gamepad',
+            game: 'i-gamepad',
+            economy: 'i-wallet',
+            tools: 'i-wrench',
+            utility: 'i-wrench',
+            utilities: 'i-wrench',
+            moderation: 'i-shield',
+            admin: 'i-shield',
+            owner: 'i-key',
+            developer: 'i-code',
+            download: 'i-link',
+            downloads: 'i-link',
+            image: 'i-image',
+            images: 'i-image',
+            media: 'i-image',
+            fun: 'i-sparkles',
+            general: 'i-hash'
+        };
+
+        const roleLabels = {
+            normaluser: 'Everyone',
+            premiumuser: 'Premium',
+            admin: 'Admin',
+            developer: 'Developer'
+        };
+
+        let currentTokens = [];
+        let commandState = { all: [], category: '', query: '', categories: [] };
+        let uptimeTimer = null;
+
+        function icon(name, extraClass = '') {
+            return `<svg class="icon ${extraClass}" aria-hidden="true"><use href="#${name}"></use></svg>`;
+        }
+
+        function escapeHtml(value) {
+            return String(value ?? '').replace(/[&<>"']/g, char => ({
+                '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+            }[char]));
+        }
 
         async function requestJson(url, options = {}) {
             const response = await fetch(url, options);
-            const data = await response.json().catch(() => ({}));
+            let data = {};
+            try {
+                data = await response.json();
+            } catch {
+                data = {};
+            }
             if (!response.ok) {
                 const error = new Error(data.error || `Request failed (${response.status}).`);
                 error.status = response.status;
@@ -85,320 +186,697 @@
             return data;
         }
 
-        function renderHeading({ title, eyebrow, note, count }) {
-            const safeCount = Number.isFinite(Number(count)) ? Number(count) : null;
+        function convertTime(ms) {
+            const seconds = Math.max(0, Math.floor(ms / 1000));
+            const days = Math.floor(seconds / 86400);
+            const hours = Math.floor((seconds % 86400) / 3600);
+            const minutes = Math.floor((seconds % 3600) / 60);
+            const parts = [];
+            if (days) parts.push(`${days}d`);
+            if (hours) parts.push(`${hours}h`);
+            if (!days) parts.push(`${minutes}m`);
+            return parts.join(' ') || '<1m';
+        }
+
+        function formatBytes(bytes) {
+            const value = Number(bytes) || 0;
+            if (value < 1024) return `${value} B`;
+            const units = ['KB', 'MB', 'GB', 'TB'];
+            let size = value / 1024;
+            let unit = 0;
+            while (size >= 1024 && unit < units.length - 1) {
+                size /= 1024;
+                unit += 1;
+            }
+            return `${size.toFixed(size >= 10 ? 0 : 1)} ${units[unit]}`;
+        }
+
+        function setStatus(text, tone = 'waiting') {
+            const label = document.getElementById('statusText');
+            const dot = document.getElementById('statusDot');
+            if (label) label.textContent = text;
+            if (dot) {
+                dot.className = `live-dot${tone === 'online' ? '' : tone === 'offline' ? ' is-offline' : ' is-waiting'}`;
+            }
+        }
+
+        function renderPageHead(details, extraNote = '', actions = '') {
             return `
-                <div class="ri-page-heading">
+                <div class="page-head">
                     <div>
-                        <p class="ri-eyebrow">${escapeHtml(eyebrow)}</p>
-                        <h1 id="pageTitle">${escapeHtml(title)}</h1>
+                        <p class="eyebrow">${escapeHtml(details.eyebrow)}</p>
+                        <h1>${escapeHtml(details.title)}</h1>
+                        <p class="page-sub">${escapeHtml(details.description)}</p>
                     </div>
-                    <span class="ri-date-note">${safeCount === null ? escapeHtml(note) : `${safeCount} ${safeCount === 1 ? 'item' : 'items'} loaded`}</span>
+                    <div class="page-actions">
+                        ${actions}
+                        ${extraNote ? `<span class="pill pill-quiet">${escapeHtml(extraNote)}</span>` : ''}
+                    </div>
                 </div>
             `;
         }
 
-        function convertTime(ms) {
-            const sec = Math.floor((ms / 1000) % 60);
-            const min = Math.floor((ms / (1000 * 60)) % 60);
-            const hr = Math.floor((ms / (1000 * 60 * 60)) % 24);
-            const days = Math.floor(ms / (1000 * 60 * 60 * 24));
-            return `${days}d ${hr}h ${min}m ${sec}s`;
+        function renderFooter() {
+            return `
+                <footer class="footer">
+                    <span>Esha Bot by Sifat · © 2026 · All rights reserved.</span>
+                    <nav aria-label="Footer links">
+                        <a href="index.html?page=commands">Commands</a>
+                        <a href="index.html?page=events">Events</a>
+                        <a href="index.html?page=tokens">Tokens</a>
+                    </nav>
+                </footer>
+            `;
         }
+
+        function skeletonRows(count = 5) {
+            return Array.from({ length: count }, () => `
+                <div class="sk-row">
+                    <span class="sk sk-chip"></span>
+                    <span class="sk-row-body">
+                        <span class="sk sk-line is-short"></span>
+                        <span class="sk sk-line is-tiny"></span>
+                    </span>
+                </div>
+            `).join('');
+        }
+
+        function renderSkeleton(kind = 'list') {
+            const content = document.getElementById('mainContent');
+            const headSkeleton = `
+                <div class="page-head">
+                    <div class="sk-stack">
+                        <span class="sk sk-line is-eyebrow"></span>
+                        <span class="sk sk-line is-title"></span>
+                        <span class="sk sk-line is-short"></span>
+                    </div>
+                </div>
+            `;
+            if (kind === 'dashboard') {
+                content.innerHTML = `
+                    <div class="page-enter">
+                        ${headSkeleton}
+                        <div class="deck">
+                            <div class="stack">
+                                <div class="hero">
+                                    <div class="hero-body">
+                                        <span class="sk sk-avatar"></span>
+                                        <div class="hero-copy sk-stack">
+                                            <span class="sk sk-line is-name"></span>
+                                            <span class="sk sk-line is-short"></span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="stats">
+                                    ${Array.from({ length: 4 }, () => `
+                                        <div class="stat">
+                                            <span class="sk sk-line is-tiny"></span>
+                                            <span class="sk sk-line is-value"></span>
+                                        </div>
+                                    `).join('')}
+                                </div>
+                                <div class="group">
+                                    <div class="group-head"><span class="sk sk-line is-tiny"></span></div>
+                                    <div class="list">${skeletonRows(4)}</div>
+                                </div>
+                            </div>
+                            <aside class="pin stack">
+                                <div class="pane">
+                                    <div class="pane-head"><span class="sk sk-line is-short"></span></div>
+                                    <div class="list">${skeletonRows(3)}</div>
+                                </div>
+                                <div class="pane">
+                                    <div class="pane-head"><span class="sk sk-line is-short"></span></div>
+                                    <div class="sk-stack">
+                                        <span class="sk sk-line"></span>
+                                        <span class="sk sk-line"></span>
+                                    </div>
+                                </div>
+                            </aside>
+                        </div>
+                    </div>
+                `;
+                return;
+            }
+            content.innerHTML = `
+                <div class="page-enter">
+                    ${headSkeleton}
+                    ${kind === 'commands' ? `
+                        <div class="toolbar">
+                            <span class="sk sk-bar"></span>
+                            <span class="sk sk-bar is-sm"></span>
+                        </div>
+                    ` : ''}
+                    <div class="groups">
+                        <div class="group">
+                            <div class="group-head"><span class="sk sk-line is-tiny"></span></div>
+                            <div class="list">${skeletonRows(kind === 'tokens' ? 3 : 6)}</div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderPageError(error, retry) {
+            const content = document.getElementById('mainContent');
+            content.innerHTML = `
+                <div class="page-enter">
+                    <div class="state is-error" role="alert">
+                        <span class="state-glyph">${icon('i-alert')}</span>
+                        <h2>Could not load this page</h2>
+                        <p>${escapeHtml(error?.message || 'The dashboard request failed.')}</p>
+                        <button class="btn btn-primary" type="button" id="retryPage">
+                            ${icon('i-refresh')} Try again
+                        </button>
+                    </div>
+                </div>
+            `;
+            document.getElementById('retryPage')?.addEventListener('click', retry);
+        }
+
+        /* ------------------------------------------------------------------
+           Dashboard
+           ------------------------------------------------------------------ */
 
         async function renderDashboard() {
-            const content = document.getElementById('mainContent');
-            const settings = botData?.settings || {};
-            const botCount = Number(botData?.botCount) || 0;
-            const commandCount = Number(botData?.commandCount) || 0;
-            const eventCount = Number(botData?.eventCount) || 0;
-            const activeBots = Number(botData?.activeBotCount) || 0;
-            const memory = botData?.memory || {};
-            const memoryPercent = Math.max(0, Math.min(100, Number(memory.usedPercent) || 0));
-            const botHealthPercent = botCount ? Math.round((activeBots / botCount) * 100) : 0;
-            const healthLabel = botCount && activeBots === botCount ? 'Healthy' : 'Needs attention';
-            const formatBytes = value => {
-                const bytes = Number(value) || 0;
-                if (bytes < 1024 * 1024) return `${Math.round(bytes / 1024)} KB`;
-                if (bytes < 1024 * 1024 * 1024) return `${(bytes / (1024 * 1024)).toFixed(0)} MB`;
-                return `${(bytes / (1024 * 1024 * 1024)).toFixed(1)} GB`;
-            };
-            const memoryUsed = formatBytes(memory.usedBytes);
-            const memoryTotal = formatBytes(memory.totalBytes);
-            const prefix = escapeHtml(String(settings.prefix ?? '.'));
-            const developer = escapeHtml(String(settings.developer || 'N/A'));
-            const timezone = escapeHtml(String(settings.timezone || 'UTC'));
-            const uptime = escapeHtml(String(botData?.uptime?.human || '0d 0h'));
+            renderSkeleton('dashboard');
+            try {
+                const [info, commandData] = await Promise.all([
+                    requestJson('/api/bot-info'),
+                    requestJson('/api/commands').catch(() => null)
+                ]);
 
-            content.innerHTML = `
-                <div class="ri-page-heading">
-                    <div>
-                        <p class="ri-eyebrow">YOUR WORKSPACE</p>
-                        <h1 id="pageTitle">Dashboard</h1>
-                    </div>
-                    <span class="ri-date-note">Telegram bot overview</span>
-                </div>
+                const activeBots = Number(info.activeBotCount) || 0;
+                const botCount = Number(info.botCount) || 0;
+                const commandCount = Number(info.commandCount) || 0;
+                const eventCount = Number(info.eventCount) || 0;
+                const prefix = info.settings?.prefix || '/';
+                const developer = info.settings?.developer || 'Unknown';
+                const timezone = info.settings?.timeZone || 'UTC';
+                const memoryPercent = Math.min(100, Number(info.memory?.usedPercent) || 0);
+                const healthPercent = botCount ? Math.round((activeBots / botCount) * 100) : 0;
+                const isOnline = activeBots > 0;
+                const uptimeSeconds = Number(info.uptime?.seconds) || 0;
 
-                <section class="ri-profile-card" aria-labelledby="ri-bot-title">
-                    <div class="ri-profile-orbit" aria-hidden="true"></div>
-                    <div class="ri-bot-avatar" aria-hidden="true">
-                        <i class="fas fa-robot"></i>
-                        <span class="ri-avatar-spark"><i class="fas fa-sparkles"></i></span>
-                    </div>
-                    <div class="ri-profile-copy">
-                        <span class="ri-profile-kicker">BOT PROFILE</span>
-                        <h2 id="ri-bot-title">Esha Bot</h2>
-                        <p>Manage your Telegram bot with ease</p>
-                    </div>
-                    <div class="ri-profile-actions">
-                        <span class="ri-online-pill${activeBots ? '' : ' offline'}"><i></i>${activeBots ? 'Online' : 'Offline'}</span>
-                        <span class="ri-profile-meta">Developer <b>${developer}</b></span>
-                    </div>
-                </section>
+                const flatCommands = commandData
+                    ? Object.values(commandData.commands || {}).flat()
+                    : [];
+                const findCommand = name => flatCommands.find(cmd => cmd.name === name);
+                const everyday = ['help', 'daily', 'prefix'].map(findCommand).filter(Boolean);
 
-                <section class="ri-metrics" aria-label="Dashboard counts">
-                    <article class="ri-metric mint">
-                        <span class="ri-metric-icon" aria-hidden="true"><i class="fas fa-robot"></i></span>
-                        <div class="ri-metric-copy"><strong>${botCount}</strong><span>Active Bots</span></div>
-                        <span class="ri-metric-mark" aria-hidden="true"></span>
-                    </article>
-                    <article class="ri-metric lilac">
-                        <span class="ri-metric-icon" aria-hidden="true"><i class="fas fa-terminal"></i></span>
-                        <div class="ri-metric-copy"><strong>${commandCount}</strong><span>Commands</span></div>
-                        <span class="ri-metric-mark" aria-hidden="true"></span>
-                    </article>
-                    <article class="ri-metric peach">
-                        <span class="ri-metric-icon" aria-hidden="true"><i class="fas fa-bolt"></i></span>
-                        <div class="ri-metric-copy"><strong>${eventCount}</strong><span>Events</span></div>
-                        <span class="ri-metric-mark" aria-hidden="true"></span>
-                    </article>
-                    <article class="ri-metric lemon">
-                        <span class="ri-metric-icon" aria-hidden="true"><i class="fas fa-clock"></i></span>
-                        <div class="ri-metric-copy"><strong id="uptimeDisplay">${uptime}</strong><span>Uptime</span></div>
-                        <span class="ri-metric-mark" aria-hidden="true"></span>
-                    </article>
-                </section>
+                const content = document.getElementById('mainContent');
+                content.innerHTML = `
+                    <div class="page-enter">
+                        ${renderPageHead(pageDetails.dashboard, `${commandCount} commands · ${eventCount} events`,
+                            `<button class="btn" type="button" id="refreshDashboard">${icon('i-refresh')} Refresh</button>
+                             <a class="btn btn-primary" href="index.html?page=commands">Open command deck ${icon('i-chevron-right', 'icon-sm')}</a>`)}
+                        <div class="deck">
+                            <div class="stack">
+                                <section class="hero" aria-labelledby="ri-bot-title">
+                                    <div class="hero-body">
+                                        <span class="bot-avatar ri-bot-avatar" aria-hidden="true">${icon('i-robot')}</span>
+                                        <div class="hero-copy">
+                                            <h2 id="ri-bot-title">Esha Bot</h2>
+                                            <p>${activeBots} of ${botCount} bot ${botCount === 1 ? 'instance' : 'instances'} online · ${commandCount} commands loaded</p>
+                                            <div class="hero-meta">
+                                                <span class="pill ${isOnline ? 'pill-ok' : 'pill-off'}"><i class="dot"></i>${isOnline ? 'Running' : 'Offline'}</span>
+                                                <span class="pill pill-live">Prefix <code>${escapeHtml(prefix)}</code></span>
+                                                <span class="pill">${escapeHtml(timezone)}</span>
+                                            </div>
+                                        </div>
+                                        <div class="hero-actions">
+                                            <a class="btn" href="index.html?page=tokens">${icon('i-key')} Manage tokens</a>
+                                        </div>
+                                    </div>
+                                </section>
 
-                <section class="ri-section" aria-labelledby="ri-management-title">
-                    <div class="ri-section-heading">
-                        <div>
-                            <p class="ri-eyebrow">QUICK ACCESS</p>
-                            <h2 id="ri-management-title">Management</h2>
-                        </div>
-                        <span class="ri-section-note">Your bot, at a glance</span>
-                    </div>
-                    <div class="ri-shortcuts">
-                        <a class="ri-shortcut shortcut-0 nav-link" href="/dashboard.html" data-page="dashboard">
-                            <span class="ri-shortcut-icon"><i class="fas fa-house"></i></span>
-                            <span class="ri-shortcut-copy"><strong>Dashboard</strong><small>Bot overview</small></span>
-                            <span class="ri-shortcut-arrow" aria-hidden="true"><i class="fas fa-chevron-right"></i></span>
-                        </a>
-                        <a class="ri-shortcut shortcut-1 nav-link" href="/commands.html" data-page="commands">
-                            <span class="ri-shortcut-icon"><i class="fas fa-terminal"></i></span>
-                            <span class="ri-shortcut-copy"><strong>Commands</strong><small>${commandCount} commands</small></span>
-                            <span class="ri-shortcut-arrow" aria-hidden="true"><i class="fas fa-chevron-right"></i></span>
-                        </a>
-                        <a class="ri-shortcut shortcut-2 nav-link" href="/events.html" data-page="events">
-                            <span class="ri-shortcut-icon"><i class="fas fa-bolt"></i></span>
-                            <span class="ri-shortcut-copy"><strong>Events</strong><small>${eventCount} events</small></span>
-                            <span class="ri-shortcut-arrow" aria-hidden="true"><i class="fas fa-chevron-right"></i></span>
-                        </a>
-                        <a class="ri-shortcut shortcut-3 nav-link" href="/tokens.html" data-page="tokens">
-                            <span class="ri-shortcut-icon"><i class="fas fa-key"></i></span>
-                            <span class="ri-shortcut-copy"><strong>Bot Tokens</strong><small>Manage bot tokens</small></span>
-                            <span class="ri-shortcut-arrow" aria-hidden="true"><i class="fas fa-chevron-right"></i></span>
-                        </a>
-                    </div>
-                </section>
+                                <section class="stats" aria-label="Bot counts">
+                                    <article class="stat">
+                                        <span class="stat-label">${icon('i-power')}Bots online</span>
+                                        <strong>${activeBots}<span class="stat-total"> / ${botCount}</span></strong>
+                                        <small>Telegram sessions</small>
+                                    </article>
+                                    <article class="stat">
+                                        <span class="stat-label">${icon('i-terminal')}Commands</span>
+                                        <strong>${commandCount}</strong>
+                                        <small>Across the library</small>
+                                    </article>
+                                    <article class="stat">
+                                        <span class="stat-label">${icon('i-bolt')}Events</span>
+                                        <strong>${eventCount}</strong>
+                                        <small>Telegram handlers</small>
+                                    </article>
+                                    <article class="stat">
+                                        <span class="stat-label">${icon('i-clock')}Uptime</span>
+                                        <strong id="uptimeDisplay">${escapeHtml(convertTime(uptimeSeconds * 1000))}</strong>
+                                        <small>Since last start</small>
+                                    </article>
+                                </section>
 
-                <section class="ri-detail-grid" aria-label="Bot details">
-                    <article class="ri-detail-card">
-                        <div class="ri-detail-heading">
-                            <span class="ri-detail-heading-icon"><i class="fas fa-sliders"></i></span>
-                            <h2>Bot settings</h2>
-                            <span class="ri-detail-caption">CONFIGURATION</span>
+                                <section class="group" aria-labelledby="quick-access-title">
+                                    <div class="group-head">
+                                        <h2 id="quick-access-title">${icon('i-grid')}Quick access</h2>
+                                        <span class="group-count">4 pages</span>
+                                    </div>
+                                    <div class="list">
+                                        <a class="list-row has-icon" href="index.html?page=dashboard" data-page="dashboard">
+                                            <span class="row-icon">${icon('i-grid')}</span>
+                                            <span class="row-body">
+                                                <span class="row-title"><h3>Dashboard</h3></span>
+                                                <span class="row-desc">Fleet status, memory and quick stats.</span>
+                                            </span>
+                                            <span class="row-chevron">${icon('i-chevron-right', 'icon-sm')}</span>
+                                        </a>
+                                        <a class="list-row has-icon" href="index.html?page=commands" data-page="commands">
+                                            <span class="row-icon">${icon('i-terminal')}</span>
+                                            <span class="row-body">
+                                                <span class="row-title"><h3>Commands</h3></span>
+                                                <span class="row-desc">${commandCount} commands with usage, aliases and access level.</span>
+                                            </span>
+                                            <span class="row-chevron">${icon('i-chevron-right', 'icon-sm')}</span>
+                                        </a>
+                                        <a class="list-row has-icon" href="index.html?page=events" data-page="events">
+                                            <span class="row-icon is-amber">${icon('i-bolt')}</span>
+                                            <span class="row-body">
+                                                <span class="row-title"><h3>Events</h3></span>
+                                                <span class="row-desc">${eventCount} Telegram handlers running on each update.</span>
+                                            </span>
+                                            <span class="row-chevron">${icon('i-chevron-right', 'icon-sm')}</span>
+                                        </a>
+                                        <a class="list-row has-icon" href="index.html?page=tokens" data-page="tokens">
+                                            <span class="row-icon is-green">${icon('i-key')}</span>
+                                            <span class="row-body">
+                                                <span class="row-title"><h3>Bot tokens</h3></span>
+                                                <span class="row-desc">Add, inspect or remove the ${botCount} configured ${botCount === 1 ? 'token' : 'tokens'}.</span>
+                                            </span>
+                                            <span class="row-chevron">${icon('i-chevron-right', 'icon-sm')}</span>
+                                        </a>
+                                    </div>
+                                </section>
+                            </div>
+
+                            <aside class="pin stack" aria-label="Pinned settings">
+                                <section class="pane" aria-labelledby="bot-settings-title">
+                                    <div class="pane-head">
+                                        <div class="pane-title-row">
+                                            <span class="pane-glyph">${icon('i-sliders')}</span>
+                                            <h2 id="bot-settings-title">Bot settings</h2>
+                                        </div>
+                                        <span class="pane-note">settings.json</span>
+                                    </div>
+                                    <div class="list">
+                                        <div class="list-row">
+                                            <span class="row-body"><span class="row-title">Prefix</span></span>
+                                            <span class="row-value"><strong><code>${escapeHtml(prefix)}</code></strong></span>
+                                        </div>
+                                        <div class="list-row">
+                                            <span class="row-body"><span class="row-title">Developer</span></span>
+                                            <span class="row-value"><strong>${escapeHtml(developer)}</strong></span>
+                                        </div>
+                                        <div class="list-row">
+                                            <span class="row-body"><span class="row-title">Timezone</span></span>
+                                            <span class="row-value"><strong>${escapeHtml(timezone)}</strong></span>
+                                        </div>
+                                    </div>
+                                </section>
+
+                                <section class="pane" aria-labelledby="runtime-title">
+                                    <div class="pane-head">
+                                        <div class="pane-title-row">
+                                            <span class="pane-glyph is-green">${icon('i-heart')}</span>
+                                            <h2 id="runtime-title">Runtime health</h2>
+                                        </div>
+                                        <span class="pill ${isOnline ? 'pill-ok' : 'pill-off'}"><i class="dot"></i>${healthPercent}%</span>
+                                    </div>
+                                    <div class="meter">
+                                        <div class="meter-top"><span>Bot instances</span><strong>${activeBots} / ${botCount}</strong></div>
+                                        <div class="meter-track" role="img" aria-label="${activeBots} of ${botCount} bot instances online">
+                                            <span class="meter-fill${healthPercent < 100 ? ' is-warn' : ''}" style="width:${healthPercent}%"></span>
+                                        </div>
+                                    </div>
+                                    <div class="meter">
+                                        <div class="meter-top"><span>Process memory</span><strong>${formatBytes(info.memory?.usedBytes)}</strong></div>
+                                        <div class="meter-track" role="img" aria-label="${memoryPercent}% of host memory in use">
+                                            <span class="meter-fill${memoryPercent > 85 ? ' is-red' : ''}" style="width:${Math.max(2, memoryPercent)}%"></span>
+                                        </div>
+                                        <span class="pane-note">of ${formatBytes(info.memory?.totalBytes)} host memory</span>
+                                    </div>
+                                </section>
+
+                                ${everyday.length ? `
+                                <section class="pane" aria-labelledby="everyday-title">
+                                    <div class="pane-head">
+                                        <div class="pane-title-row">
+                                            <span class="pane-glyph">${icon('i-sparkles')}</span>
+                                            <h2 id="everyday-title">Everyday commands</h2>
+                                        </div>
+                                    </div>
+                                    <div class="list">
+                                        ${everyday.map(cmd => `
+                                            <a class="list-row" href="index.html?page=commands&q=${encodeURIComponent(cmd.name)}">
+                                                <span class="row-body">
+                                                    <span class="row-title">${escapeHtml(cmd.name)}</span>
+                                                    <span class="row-desc"><code class="usage">${escapeHtml(cmd.usage || prefix + cmd.name)}</code></span>
+                                                </span>
+                                                <span class="row-chevron">${icon('i-chevron-right', 'icon-sm')}</span>
+                                            </a>
+                                        `).join('')}
+                                    </div>
+                                </section>` : ''}
+                            </aside>
                         </div>
-                        <div class="ri-settings-list">
-                            <div class="ri-setting-row"><span class="ri-setting-icon"><i class="fas fa-terminal"></i></span><span class="ri-setting-label">Prefix</span><strong>${prefix}</strong></div>
-                            <div class="ri-setting-row"><span class="ri-setting-icon"><i class="fas fa-robot"></i></span><span class="ri-setting-label">Developer</span><strong>${developer}</strong></div>
-                            <div class="ri-setting-row"><span class="ri-setting-icon"><i class="fas fa-clock"></i></span><span class="ri-setting-label">Timezone</span><strong>${timezone}</strong></div>
+                        ${renderFooter()}
+                    </div>
+                `;
+
+                setStatus(`${activeBots}/${botCount} bots online`, isOnline ? 'online' : 'offline');
+                attachBotProfilePhoto(content.querySelector('.ri-bot-avatar'), 'avatar-photo');
+
+                if (uptimeTimer) window.clearInterval(uptimeTimer);
+                let ticking = uptimeSeconds;
+                const display = document.getElementById('uptimeDisplay');
+                uptimeTimer = window.setInterval(() => {
+                    ticking += 1;
+                    if (display) display.textContent = convertTime(ticking * 1000);
+                }, 1000);
+
+                document.getElementById('refreshDashboard')?.addEventListener('click', () => renderDashboard());
+            } catch (error) {
+                renderPageError(error, () => renderDashboard());
+            }
+        }
+
+        /* ------------------------------------------------------------------
+           Commands
+           ------------------------------------------------------------------ */
+
+        function categoryIcon(category) {
+            return categoryIcons[String(category).toLowerCase()] || 'i-hash';
+        }
+
+        function accessRoleLabel(command) {
+            const role = command.accessRole || command.role || command.type || 'normaluser';
+            return { role, label: roleLabels[role] || 'Everyone' };
+        }
+
+        function commandRow(command, index) {
+            const { role, label } = accessRoleLabel(command);
+            const aliases = Array.isArray(command.aliases) ? command.aliases.filter(Boolean) : [];
+            const cooldown = Number(command.cooldown) || 0;
+            const delay = Math.min(index * 14, 180);
+            return `
+                <article class="list-row has-icon command-row row-enter" style="animation-delay:${delay}ms">
+                    <span class="row-icon" aria-hidden="true">${icon(categoryIcon(command.category))}</span>
+                    <div class="row-body">
+                        <div class="row-title">
+                            <h3>${escapeHtml(command.name)}</h3>
+                            ${command.network ? `<span class="pill pill-live">${icon('i-link')}Live call</span>` : ''}
+                            ${role !== 'normaluser' ? `<span class="pill pill-warn">${icon('i-shield')}${escapeHtml(label)}</span>` : ''}
                         </div>
-                    </article>
-                    <article class="ri-detail-card ri-health-card">
-                        <div class="ri-detail-heading">
-                            <span class="ri-detail-heading-icon health"><i class="fas fa-heart-pulse"></i></span>
-                            <h2>System health</h2>
-                            <span class="ri-health-summary${botHealthPercent === 100 ? '' : ' warning'}"><i class="fas ${botHealthPercent === 100 ? 'fa-check' : 'fa-triangle-exclamation'}"></i>${healthLabel}</span>
+                        <p class="row-desc">${escapeHtml(command.description || 'No description')}</p>
+                        <div class="row-meta">
+                            <code class="usage">${escapeHtml(command.usage || command.name)}</code>
+                            ${aliases.map(alias => `<code class="usage">+${escapeHtml(alias)}</code>`).join('')}
                         </div>
-                        <div class="ri-health-row">
-                            <div class="ri-health-label"><span><i class="fas fa-robot"></i>Active bot instances</span><strong>${activeBots} / ${botCount}</strong></div>
-                            <div class="ri-health-track"><i style="width:${botHealthPercent}%"></i></div>
-                        </div>
-                        <div class="ri-health-row">
-                            <div class="ri-health-label"><span><i class="fas fa-memory"></i>Process memory</span><strong class="optimal">${memoryUsed} / ${memoryTotal}</strong></div>
-                            <div class="ri-health-track performance"><i style="width:${memoryPercent}%"></i></div>
-                        </div>
-                    </article>
-                </section>
-                <footer class="ri-footer">Esha Bot by Sifat <span>｜© 2026 ｜</span> All rights reserved.</footer>
+                    </div>
+                    ${cooldown ? `<span class="trail"><span class="pill pill-quiet">${icon('i-clock')}${cooldown}s</span></span>` : ''}
+                </article>
             `;
+        }
 
-            attachBotProfilePhoto(content.querySelector('.ri-bot-avatar'), 'ri-bot-avatar-photo');
+        function commandMatches(command, query) {
+            if (!query) return true;
+            const needle = query.toLowerCase();
+            return String(command.name).toLowerCase().includes(needle)
+                || String(command.description || '').toLowerCase().includes(needle)
+                || String(command.category || '').toLowerCase().includes(needle)
+                || (Array.isArray(command.aliases) ? command.aliases : []).some(alias => String(alias).toLowerCase().includes(needle));
+        }
+
+        function renderCommandResults() {
+            const results = document.getElementById('commandResults');
+            const countNote = document.getElementById('commandResultCount');
+            if (!results) return;
+
+            const { all, category, query } = commandState;
+            const filtered = all.filter(command => commandMatches(command, query)
+                && (!category || command.category === category));
+
+            const liveCount = filtered.filter(command => command.network).length;
+            if (countNote) {
+                countNote.textContent = `${filtered.length} of ${all.length} commands${category ? ` in ${category}` : ''}`
+                    + (liveCount ? ` · ${liveCount} need a live network call` : '');
+            }
+
+            if (!filtered.length) {
+                results.innerHTML = `
+                    <div class="state">
+                        <span class="state-glyph">${icon('i-search')}</span>
+                        <h2>No command matches ${query ? `“${escapeHtml(query)}”` : 'this filter'}</h2>
+                        <p>Try a shorter name, an alias such as <code>sticker</code>, or clear the category filter.</p>
+                        <button class="btn" type="button" id="clearCommandFilters">${icon('i-x')} Clear filters</button>
+                    </div>
+                `;
+                document.getElementById('clearCommandFilters')?.addEventListener('click', () => {
+                    commandState.category = '';
+                    commandState.query = '';
+                    const search = document.getElementById('commandSearch');
+                    if (search) search.value = '';
+                    document.querySelectorAll('.seg').forEach(seg => {
+                        const active = (seg.dataset.category || '') === '';
+                        seg.classList.toggle('is-active', active);
+                        seg.setAttribute('aria-pressed', String(active));
+                    });
+                    toggleSearchClear();
+                    renderCommandResults();
+                    search?.focus();
+                });
+                return;
+            }
+
+            const grouped = filtered.reduce((acc, command) => {
+                const key = command.category || 'general';
+                (acc[key] ||= []).push(command);
+                return acc;
+            }, {});
+
+            let index = 0;
+            results.innerHTML = `
+                <div class="groups">
+                    ${Object.keys(grouped).sort((a, b) => a.localeCompare(b)).map(key => {
+                        const rows = grouped[key].slice().sort((a, b) => a.name.localeCompare(b.name));
+                        return `
+                            <section class="group" aria-label="${escapeHtml(key)} commands">
+                                <div class="group-head">
+                                    <h2>${icon(categoryIcon(key))}${escapeHtml(key)}</h2>
+                                    <span class="group-count">${rows.length} ${rows.length === 1 ? 'command' : 'commands'}</span>
+                                </div>
+                                <div class="list">
+                                    ${rows.map(command => commandRow(command, index++)).join('')}
+                                </div>
+                            </section>
+                        `;
+                    }).join('')}
+                </div>
+            `;
+        }
+
+        function toggleSearchClear() {
+            const search = document.getElementById('commandSearch');
+            const clear = document.getElementById('clearSearch');
+            if (search && clear) clear.hidden = search.value.length === 0;
         }
 
         function renderCommands(data) {
-            const content = document.getElementById('mainContent');
+            const all = Object.entries(data.commands || {}).flatMap(([category, list]) =>
+                (list || []).map(command => ({ ...command, category: command.category || category })));
             const categories = Object.keys(data.commands || {}).sort((a, b) => a.localeCompare(b));
-            const commands = categories.flatMap(category => (data.commands[category] || []).map(command => ({ ...command, category })));
-            const details = { ...pageDetails.commands, count: data.total };
+            const initialQuery = new URLSearchParams(window.location.search).get('q') || '';
 
+            commandState = { all, category: '', query: initialQuery, categories };
+
+            const counts = all.reduce((acc, command) => {
+                acc[command.category] = (acc[command.category] || 0) + 1;
+                return acc;
+            }, {});
+
+            const content = document.getElementById('mainContent');
             content.innerHTML = `
-                ${renderHeading(details)}
-                <section class="ri-content-card" aria-label="Command library">
-                    <div class="ri-filter-row">
-                        <input id="commandSearch" type="search" placeholder="Search commands, aliases, or descriptions…" aria-label="Search commands">
-                        <select id="commandCategory" aria-label="Filter by category">
-                            <option value="">All categories</option>
-                            ${categories.map(category => `<option value="${escapeHtml(category)}">${escapeHtml(category)}</option>`).join('')}
-                        </select>
-                    </div>
-                    <p id="commandResultCount" class="ri-count-note"></p>
-                    <div id="commandResults"></div>
-                </section>
-            `;
-
-            const results = document.getElementById('commandResults');
-            const search = document.getElementById('commandSearch');
-            const categorySelect = document.getElementById('commandCategory');
-            const resultCount = document.getElementById('commandResultCount');
-
-            function paintCommands() {
-                const query = search.value.trim().toLowerCase();
-                const selectedCategory = categorySelect.value;
-                const filtered = commands.filter(command => {
-                    const text = [
-                        command.name,
-                        command.description,
-                        command.usage,
-                        command.category,
-                        ...(Array.isArray(command.aliases) ? command.aliases : [])
-                    ].join(' ').toLowerCase();
-                    return (!selectedCategory || command.category === selectedCategory) && (!query || text.includes(query));
-                });
-                resultCount.textContent = `${filtered.length} of ${commands.length} commands`;
-
-                const grouped = new Map();
-                for (const command of filtered) {
-                    if (!grouped.has(command.category)) grouped.set(command.category, []);
-                    grouped.get(command.category).push(command);
-                }
-                results.innerHTML = filtered.length ? Array.from(grouped, ([category, items]) => `
-                    <section class="ri-category-group" aria-label="${escapeHtml(category)} commands">
-                        <div class="ri-category-heading">
-                            <h2><i class="fas fa-folder-open" aria-hidden="true"></i>${escapeHtml(category)}</h2>
-                            <span>${items.length} ${items.length === 1 ? 'command' : 'commands'}</span>
+                <div class="page-enter">
+                    ${renderPageHead(pageDetails.commands, `${all.length} commands`)}
+                    <div class="toolbar">
+                        <div class="search">
+                            ${icon('i-search')}
+                            <label class="hidden" for="commandSearch">Search commands</label>
+                            <input id="commandSearch" type="search" value="${escapeHtml(initialQuery)}"
+                                placeholder="Search commands, aliases or descriptions…"
+                                aria-label="Search commands" autocomplete="off" spellcheck="false">
+                            <button class="search-clear" id="clearSearch" type="button" aria-label="Clear search" hidden>${icon('i-x', 'icon-sm')}</button>
                         </div>
-                        <div class="ri-command-grid">
-                            ${items.map(command => `
-                                <article class="ri-command-card">
-                                    <div class="ri-command-card-top">
-                                        <h3>${escapeHtml(command.name)}</h3>
-                                        ${Number(command.cooldown) > 0 ? `<span class="ri-kind-pill peach">${Number(command.cooldown)}s cooldown</span>` : ''}
-                                    </div>
-                                    <p>${escapeHtml(command.description || 'No description')}</p>
-                                    <code class="ri-command-usage">${escapeHtml(command.usage || '')}</code>
-                                    ${Array.isArray(command.aliases) && command.aliases.length ? `
-                                        <div class="ri-chip-row" aria-label="Aliases">
-                                            ${command.aliases.map(alias => `<span class="ri-chip">${escapeHtml(alias)}</span>`).join('')}
-                                        </div>
-                                    ` : ''}
-                                </article>
+                        <div class="segmented" role="group" aria-label="Filter commands by category">
+                            <button class="seg is-active" type="button" data-category="" aria-pressed="true">
+                                All<span class="seg-count">${all.length}</span>
+                            </button>
+                            ${categories.map(category => `
+                                <button class="seg" type="button" data-category="${escapeHtml(category)}" aria-pressed="false">
+                                    ${escapeHtml(category)}<span class="seg-count">${counts[category] || 0}</span>
+                                </button>
                             `).join('')}
                         </div>
-                    </section>
-                `).join('') : `
-                    <div class="ri-empty-state">
-                        <i class="fas fa-magnifying-glass" aria-hidden="true"></i>
-                        <h2>No commands found</h2>
-                        <p>Try another search or choose a different category.</p>
                     </div>
-                `;
-            }
-
-            search.addEventListener('input', paintCommands);
-            categorySelect.addEventListener('change', paintCommands);
-            paintCommands();
-        }
-
-        function renderEvents(data) {
-            const content = document.getElementById('mainContent');
-            const events = Array.isArray(data.events) ? data.events : [];
-            content.innerHTML = `
-                ${renderHeading({ ...pageDetails.events, count: data.total })}
-                <section class="ri-content-card" aria-label="Event handlers">
-                    <div class="ri-filter-row" style="grid-template-columns:minmax(0,1fr)">
-                        <input id="eventSearch" type="search" placeholder="Search event handlers…" aria-label="Search events">
-                    </div>
-                    <p id="eventResultCount" class="ri-count-note"></p>
-                    <div id="eventResults" class="ri-event-grid"></div>
-                </section>
+                    <p class="result-note" id="commandResultCount" aria-live="polite"></p>
+                    <div id="commandResults"></div>
+                </div>
             `;
 
-            const search = document.getElementById('eventSearch');
-            const results = document.getElementById('eventResults');
-            const resultCount = document.getElementById('eventResultCount');
-            function paintEvents() {
-                const query = search.value.trim().toLowerCase();
-                const filtered = events.filter(event =>
-                    `${event.name || ''} ${event.description || ''} ${event.type || ''}`.toLowerCase().includes(query)
-                );
-                resultCount.textContent = `${filtered.length} of ${events.length} event handlers`;
-                results.innerHTML = filtered.length ? filtered.map(event => `
-                    <article class="ri-event-card">
-                        <div class="ri-event-card-top">
-                            <span class="ri-event-icon" aria-hidden="true"><i class="fas fa-bolt"></i></span>
-                            <h3>${escapeHtml(event.name || 'Unnamed event')}</h3>
-                        </div>
-                        <p>${escapeHtml(event.description || 'No description')}</p>
-                        <span class="ri-kind-pill">${escapeHtml(event.type || 'message')}</span>
-                    </article>
-                `).join('') : `
-                    <div class="ri-empty-state">
-                        <i class="fas fa-bolt" aria-hidden="true"></i>
-                        <h2>No event handlers found</h2>
-                        <p>Try a different search term.</p>
-                    </div>
-                `;
-            }
-            search.addEventListener('input', paintEvents);
-            paintEvents();
+            const search = document.getElementById('commandSearch');
+            const clear = document.getElementById('clearSearch');
+            toggleSearchClear();
+
+            search?.addEventListener('input', () => {
+                commandState.query = search.value.trim();
+                toggleSearchClear();
+                renderCommandResults();
+            });
+            clear?.addEventListener('click', () => {
+                commandState.query = '';
+                search.value = '';
+                toggleSearchClear();
+                renderCommandResults();
+                search.focus();
+            });
+            document.querySelectorAll('.seg').forEach(seg => {
+                seg.addEventListener('click', () => {
+                    commandState.category = seg.dataset.category || '';
+                    document.querySelectorAll('.seg').forEach(other => {
+                        const active = other === seg;
+                        other.classList.toggle('is-active', active);
+                        other.setAttribute('aria-pressed', String(active));
+                    });
+                    renderCommandResults();
+                });
+            });
+
+            renderCommandResults();
+            setStatus(`${all.length} commands loaded`, 'online');
         }
 
-        let currentTokens = [];
+        async function loadCommandsPage() {
+            renderSkeleton('commands');
+            try {
+                renderCommands(await requestJson('/api/commands'));
+            } catch (error) {
+                renderPageError(error, loadCommandsPage);
+            }
+        }
+
+        /* ------------------------------------------------------------------
+           Events
+           ------------------------------------------------------------------ */
+
+        function renderEvents(data) {
+            const events = Array.isArray(data.events) ? data.events : [];
+            const content = document.getElementById('mainContent');
+
+            content.innerHTML = `
+                <div class="page-enter">
+                    ${renderPageHead(pageDetails.events, `${events.length} handlers`)}
+                    ${events.length ? (() => {
+                        const grouped = events.reduce((acc, event) => {
+                            const key = event.type || 'message';
+                            (acc[key] ||= []).push(event);
+                            return acc;
+                        }, {});
+                        return `
+                            <div class="groups">
+                                ${Object.keys(grouped).sort((a, b) => a.localeCompare(b)).map(type => `
+                                    <section class="group" aria-label="${escapeHtml(type)} events">
+                                        <div class="group-head">
+                                            <h2>${icon('i-bolt')}${escapeHtml(type)}</h2>
+                                            <span class="group-count">${grouped[type].length} ${grouped[type].length === 1 ? 'event' : 'events'}</span>
+                                        </div>
+                                        <div class="list">
+                                            ${grouped[type].slice().sort((a, b) => a.name.localeCompare(b.name)).map((event, index) => `
+                                                <article class="list-row has-icon row-enter" style="animation-delay:${Math.min(index * 16, 200)}ms">
+                                                    <span class="row-icon is-amber" aria-hidden="true">${icon('i-bolt')}</span>
+                                                    <div class="row-body">
+                                                        <div class="row-title">
+                                                            <h3>${escapeHtml(event.name)}</h3>
+                                                            <span class="pill">${escapeHtml(event.type || 'message')}</span>
+                                                        </div>
+                                                        <p class="row-desc">${escapeHtml(event.description || 'No description')}</p>
+                                                    </div>
+                                                </article>
+                                            `).join('')}
+                                        </div>
+                                    </section>
+                                `).join('')}
+                            </div>
+                        `;
+                    })() : `
+                        <div class="state">
+                            <span class="state-glyph">${icon('i-bolt')}</span>
+                            <h2>No event handlers registered</h2>
+                            <p>Add a handler in <code>bot-cmds/events</code>; it appears here on the next load.</p>
+                            <button class="btn btn-primary" type="button" id="retryEvents">${icon('i-refresh')} Reload</button>
+                        </div>
+                    `}
+                    ${renderFooter()}
+                </div>
+            `;
+
+            document.getElementById('retryEvents')?.addEventListener('click', loadEventsPage);
+            setStatus(`${events.length} event handlers`, 'online');
+        }
+
+        async function loadEventsPage() {
+            renderSkeleton('list');
+            try {
+                renderEvents(await requestJson('/api/events'));
+            } catch (error) {
+                renderPageError(error, loadEventsPage);
+            }
+        }
+
+        /* ------------------------------------------------------------------
+           Bot tokens
+           ------------------------------------------------------------------ */
 
         function showTokenGate(passwordConfigured, notice = '') {
             const content = document.getElementById('mainContent');
+            setStatus(passwordConfigured ? 'Token management locked' : 'Token access not configured', 'waiting');
             content.innerHTML = `
-                ${renderHeading(pageDetails.tokens)}
-                <section class="ri-content-card ri-token-gate">
-                    <div class="ri-detail-heading">
-                        <span class="ri-detail-heading-icon"><i class="fas fa-lock" aria-hidden="true"></i></span>
-                        <h2>Bot token access</h2>
-                    </div>
-                    <p class="ri-count-note">Only this token-management section is password protected. The dashboard, commands, and events remain available without signing in.</p>
-                    ${passwordConfigured ? `
-                        <form id="tokenAccessForm" class="ri-inline-form">
-                            <label class="ri-count-note" for="tokenManagementPassword">Dashboard password</label>
-                            <div class="ri-form-row">
-                                <input class="ri-field" id="tokenManagementPassword" name="password" type="password" autocomplete="current-password" placeholder="Enter the token access password" required>
-                                <button id="tokenAccessSubmit" class="ri-button primary" type="submit"><i class="fas fa-unlock" aria-hidden="true"></i>Unlock tokens</button>
+                <div class="page-enter">
+                    ${renderPageHead(pageDetails.tokens, currentTokens.length ? `${currentTokens.length} instances` : '')}
+                    <div class="gate-wrap">
+                        <section class="pane" aria-labelledby="gate-title">
+                            <div class="pane-head">
+                                <div class="pane-title-row">
+                                    <span class="pane-glyph">${icon('i-lock')}</span>
+                                    <h2 id="gate-title">Token management is locked</h2>
+                                </div>
                             </div>
-                            <p id="tokenAccessError" class="ri-login-error" role="alert" hidden></p>
-                        </form>
-                    ` : `
-                        <div class="ri-login-error" role="status">Token access is not configured yet. Set dashboardPass in settings.json, then restart the bot.</div>
-                    `}
-                </section>
+                            <p class="pane-note is-spaced">
+                                ${passwordConfigured
+                                    ? 'Enter the dashboardPass from settings.json to reveal masked tokens, copy full tokens or remove instances.'
+                                    : 'Token access is not configured yet. Set dashboardPass in settings.json, then restart the bot.'}
+                            </p>
+                            ${passwordConfigured ? `
+                                <form id="tokenAccessForm" class="form" autocomplete="off">
+                                    <label class="field-label" for="tokenManagementPassword">Dashboard password</label>
+                                    <div class="form-row">
+                                        <input class="field" id="tokenManagementPassword" type="password" autocomplete="current-password" placeholder="dashboardPass" required aria-describedby="tokenAccessError">
+                                        <button id="tokenAccessSubmit" class="btn btn-primary" type="submit">${icon('i-key')} Unlock</button>
+                                    </div>
+                                    <p class="form-error" id="tokenAccessError" role="alert" ${notice ? '' : 'hidden'}>${escapeHtml(notice)}</p>
+                                </form>
+                            ` : `
+                                <p class="form-info">${icon('i-alert')}The dashboard still works read-only; only token management needs a password.</p>
+                            `}
+                        </section>
+                    </div>
+                    ${renderFooter()}
+                </div>
             `;
 
             const form = document.getElementById('tokenAccessForm');
@@ -406,162 +884,224 @@
                 event.preventDefault();
                 const errorElement = document.getElementById('tokenAccessError');
                 const submit = document.getElementById('tokenAccessSubmit');
-                errorElement.hidden = true;
-                submit.disabled = true;
+                const input = document.getElementById('tokenManagementPassword');
+                if (errorElement) errorElement.hidden = true;
+                if (submit) submit.disabled = true;
                 try {
                     await requestJson('/api/tokens/authenticate', {
                         method: 'POST',
                         headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify({ password: document.getElementById('tokenManagementPassword').value })
+                        body: JSON.stringify({ password: input.value })
                     });
                     await renderTokens();
                 } catch (error) {
-                    errorElement.textContent = error.message;
-                    errorElement.hidden = false;
+                    if (errorElement) {
+                        errorElement.textContent = error.message;
+                        errorElement.hidden = false;
+                    }
+                    input?.setAttribute('aria-invalid', 'true');
+                    input?.focus();
                 } finally {
-                    submit.disabled = false;
+                    if (submit) submit.disabled = false;
                 }
             });
-            if (notice) {
-                const errorElement = document.getElementById('tokenAccessError');
-                if (errorElement) {
-                    errorElement.textContent = notice;
-                    errorElement.hidden = false;
-                }
-            }
+        }
+
+        function tokenCard(token, index, isAuthorized) {
+            return `
+                <article class="token-card">
+                    <span class="token-avatar" aria-hidden="true">
+                        ${token.avatarUrl
+                            ? `<img src="${escapeHtml(token.avatarUrl)}" alt="" loading="lazy" onerror="this.remove()">`
+                            : icon('i-robot')}
+                    </span>
+                    <div class="token-copy">
+                        <strong>${escapeHtml(token.botName || `Bot instance ${index + 1}`)}</strong>
+                        <small>${escapeHtml(token.token || 'Token unavailable')}</small>
+                    </div>
+                    <div class="token-actions">
+                        <span class="pill pill-ok"><i class="dot"></i>Instance ${index + 1}</span>
+                        <button class="btn btn-sm js-token-details" type="button" data-index="${index}">${icon('i-info')}Details</button>
+                        ${isAuthorized && token.fullToken ? `
+                            <button class="btn btn-sm js-copy-token" type="button" data-index="${index}">${icon('i-copy')}Copy</button>
+                            <button class="btn btn-sm btn-danger js-delete-token" type="button" data-index="${index}">${icon('i-trash')}Remove</button>
+                        ` : ''}
+                    </div>
+                </article>
+            `;
         }
 
         async function renderTokens() {
-            const content = document.getElementById('mainContent');
-            content.innerHTML = '<div class="ri-content-card">Loading bot instances…</div>';
+            renderSkeleton('tokens');
             try {
                 const data = await requestJson('/api/tokens');
                 currentTokens = Array.isArray(data.tokens) ? data.tokens : [];
                 const isAuthorized = data.isAuthorized === true;
+
+                const content = document.getElementById('mainContent');
                 content.innerHTML = `
-                    ${renderHeading({ ...pageDetails.tokens, count: currentTokens.length })}
-                    <section class="ri-content-stack">
-                        <div class="ri-content-card">
-                            <div class="ri-section-heading">
-                                <div>
-                                    <p class="ri-eyebrow">CONNECTED ACCOUNTS</p>
-                                    <h2>Bot instances</h2>
-                                </div>
-                                <div class="ri-page-actions">
-                                    <button id="lockTokenManagement" class="ri-button" type="button"><i class="fas fa-lock" aria-hidden="true"></i>Lock tokens</button>
-                                    ${isAuthorized ? '<button id="showAddToken" class="ri-button primary" type="button"><i class="fas fa-plus" aria-hidden="true"></i>Add bot</button>' : ''}
-                                </div>
-                            </div>
-                            ${isAuthorized ? `
-                                <form id="addTokenForm" class="ri-inline-form hidden" autocomplete="off">
-                                    <label class="ri-count-note" for="newToken">Telegram bot token from <a href="https://t.me/botfather" target="_blank" rel="noopener noreferrer">@BotFather</a></label>
-                                    <div class="ri-form-row">
-                                        <input class="ri-field" id="newToken" name="token" type="password" autocomplete="new-password" placeholder="Paste bot token" required>
-                                        <button id="addTokenSubmit" class="ri-button primary" type="submit"><i class="fas fa-check" aria-hidden="true"></i>Add token</button>
-                                        <button id="cancelAddToken" class="ri-button" type="button">Cancel</button>
+                    <div class="page-enter">
+                        ${renderPageHead(
+                            pageDetails.tokens,
+                            `${currentTokens.length} ${currentTokens.length === 1 ? 'instance' : 'instances'}`,
+                            `${isAuthorized ? '' : `<span class="pill pill-quiet">${icon('i-lock')}Read-only</span>`}
+                             ${isAuthorized ? `<button id="showAddToken" class="btn btn-primary" type="button">${icon('i-plus')}Add bot</button>` : ''}
+                             <button id="lockTokenManagement" class="btn" type="button">${icon(isAuthorized ? 'i-lock' : 'i-key')}${isAuthorized ? 'Lock tokens' : 'Unlock'}</button>`
+                        )}
+                        <div class="deck">
+                            <div class="stack">
+                                <section class="pane" aria-labelledby="instances-title">
+                                    <div class="pane-head">
+                                        <div class="pane-title-row">
+                                            <span class="pane-glyph">${icon('i-robot')}</span>
+                                            <h2 id="instances-title">Bot instances</h2>
+                                        </div>
+                                        <span class="pane-note">${currentTokens.length} connected</span>
                                     </div>
-                                </form>
-                            ` : ''}
-                            <div class="ri-content-stack" style="margin-top:14px">
-                                ${currentTokens.length ? currentTokens.map((token, index) => `
-                                    <article class="ri-token-card">
-                                        <div class="ri-token-card-top">
-                                            <div class="ri-event-card-top">
-                                                <span class="ri-token-avatar">
-                                                    ${token.avatarUrl ? `<img src="${escapeHtml(token.avatarUrl)}" alt="" loading="lazy" onerror="this.remove()">` : '<i class="fas fa-robot" aria-hidden="true"></i>'}
-                                                </span>
-                                                <div>
-                                                    <h3>${escapeHtml(token.botName || `Bot Instance ${index + 1}`)}</h3>
-                                                    <span class="ri-kind-pill"><i class="fas fa-circle" aria-hidden="true"></i>Connected</span>
-                                                </div>
+
+                                    ${isAuthorized ? `
+                                        <form id="addTokenForm" class="form is-spaced hidden" autocomplete="off" novalidate>
+                                            <label class="field-label" for="newToken">Telegram bot token</label>
+                                            <div class="form-row">
+                                                <input class="field" id="newToken" name="token" type="password" autocomplete="new-password"
+                                                    placeholder="123456789:AAH…" aria-describedby="addTokenError newTokenHint">
+                                                <button id="addTokenSubmit" class="btn btn-primary" type="submit">${icon('i-check')}Add token</button>
+                                                <button id="cancelAddToken" class="btn btn-ghost" type="button">Cancel</button>
                                             </div>
-                                            <span class="ri-count-note">Instance ${index + 1}</span>
+                                            <p class="form-hint" id="newTokenHint">Create one with
+                                                <a href="https://t.me/botfather" target="_blank" rel="noopener noreferrer">@BotFather</a>.
+                                                The token is saved to settings.json on this host.</p>
+                                            <p class="form-error" id="addTokenError" role="alert" hidden></p>
+                                        </form>
+                                    ` : ''}
+
+                                    ${currentTokens.length ? `
+                                        <div class="token-list">
+                                            ${currentTokens.map((token, index) => tokenCard(token, index, isAuthorized)).join('')}
                                         </div>
-                                        <div class="ri-token-summary">
-                                            <span class="ri-count-note">Masked API token</span>
-                                            <code class="ri-token-secret">${escapeHtml(token.token || 'Unavailable')}</code>
+                                    ` : `
+                                        <div class="state">
+                                            <span class="state-glyph">${icon('i-inbox')}</span>
+                                            <h2>No bot tokens connected</h2>
+                                            <p>${isAuthorized
+                                                ? 'Add a Telegram bot token to start managing an instance.'
+                                                : 'Unlock token management to add a bot instance to this host.'}</p>
+                                            <button class="btn btn-primary" type="button" id="emptyAddToken">${icon(isAuthorized ? 'i-plus' : 'i-key')}${isAuthorized ? 'Add your first bot' : 'Unlock tokens'}</button>
                                         </div>
-                                        <div class="ri-token-actions">
-                                            <button class="ri-button js-token-details" type="button" data-index="${index}">
-                                                <i class="fas fa-circle-info" aria-hidden="true"></i>Details
-                                            </button>
-                                            ${isAuthorized && token.fullToken ? `
-                                                <button class="ri-button js-copy-token" type="button" data-index="${index}">
-                                                    <i class="fas fa-copy" aria-hidden="true"></i>Copy full token
-                                                </button>
-                                                <button class="ri-button danger js-delete-token" type="button" data-index="${index}">
-                                                    <i class="fas fa-trash" aria-hidden="true"></i>Remove bot
-                                                </button>
-                                            ` : ''}
+                                    `}
+                                </section>
+                            </div>
+
+                            <aside class="stack">
+                                <section class="pane" aria-labelledby="safety-title">
+                                    <div class="pane-head">
+                                        <div class="pane-title-row">
+                                            <span class="pane-glyph is-amber">${icon('i-shield')}</span>
+                                            <h2 id="safety-title">Token safety</h2>
                                         </div>
-                                    </article>
-                                `).join('') : `
-                                    <div class="ri-empty-state">
-                                        <i class="fas fa-robot" aria-hidden="true"></i>
-                                        <h2>No bot tokens connected</h2>
-                                        <p>Add a Telegram bot token to start managing an instance.</p>
                                     </div>
-                                `}
-                            </div>
+                                    <p class="pane-note is-prose">
+                                        Tokens stay masked until you unlock this panel. Never share a full bot token or commit it to a
+                                        public repository. Bot profile photos are proxied through this dashboard, so the token never
+                                        appears in a Telegram URL.
+                                    </p>
+                                </section>
+                                ${renderFooter()}
+                            </aside>
                         </div>
-                        <aside class="ri-content-card">
-                            <div class="ri-detail-heading">
-                                <span class="ri-detail-heading-icon"><i class="fas fa-shield-halved" aria-hidden="true"></i></span>
-                                <h2>Token safety</h2>
-                            </div>
-                            <p class="ri-count-note">Tokens are shown in masked form by default. Never share a full bot token or commit it to a public repository. Bot profile photos are served through this dashboard, not a Telegram URL containing the token.</p>
-                        </aside>
-                    </section>
+                    </div>
                 `;
 
-                document.getElementById('showAddToken')?.addEventListener('click', () => {
-                    const form = document.getElementById('addTokenForm');
-                    form.classList.remove('hidden');
-                    document.getElementById('newToken').focus();
-                });
-                document.getElementById('lockTokenManagement')?.addEventListener('click', async () => {
-                    try {
-                        await requestJson('/api/tokens/lock', { method: 'POST' });
-                        currentTokens = [];
-                        showTokenGate(true);
-                    } catch (error) {
-                        showNotification(error.message);
-                    }
-                });
-                document.getElementById('cancelAddToken')?.addEventListener('click', () => {
-                    document.getElementById('addTokenForm').reset();
-                    document.getElementById('addTokenForm').classList.add('hidden');
-                });
-                document.getElementById('addTokenForm')?.addEventListener('submit', addToken);
-                content.querySelectorAll('.js-copy-token').forEach(button => {
-                    button.addEventListener('click', () => copyToken(Number(button.dataset.index)));
-                });
-                content.querySelectorAll('.js-token-details').forEach(button => {
-                    button.addEventListener('click', () => showTokenDetails(Number(button.dataset.index)));
-                });
-                content.querySelectorAll('.js-delete-token').forEach(button => {
-                    button.addEventListener('click', () => deleteToken(Number(button.dataset.index)));
-                });
+                setStatus(isAuthorized ? `${currentTokens.length} bot tokens` : 'Token management locked',
+                    isAuthorized ? 'online' : 'waiting');
+
+                bindTokenActions(isAuthorized);
             } catch (error) {
                 if (error.status === 401) {
                     const mode = await requestJson('/api/tokens/auth-status').catch(() => ({ passwordConfigured: false }));
                     showTokenGate(mode.passwordConfigured === true, error.message);
                 } else {
-                    content.innerHTML = `<div class="ri-load-error" role="alert">${escapeHtml(error.message)}</div>`;
+                    renderPageError(error, loadTokensPage);
                 }
+            }
+        }
+
+        function bindTokenActions(isAuthorized) {
+            const form = document.getElementById('addTokenForm');
+            const showAdd = () => {
+                if (!form) {
+                    showTokenGate(true, 'Unlock token management before adding a bot.');
+                    return;
+                }
+                form.classList.remove('hidden');
+                document.getElementById('newToken')?.focus();
+            };
+
+            document.getElementById('showAddToken')?.addEventListener('click', showAdd);
+            document.getElementById('emptyAddToken')?.addEventListener('click', () => {
+                if (isAuthorized) showAdd();
+                else showTokenGate(true);
+            });
+
+            document.getElementById('lockTokenManagement')?.addEventListener('click', async () => {
+                if (!isAuthorized) {
+                    showTokenGate(true);
+                    return;
+                }
+                try {
+                    await requestJson('/api/tokens/lock', { method: 'POST' });
+                    currentTokens = [];
+                    showTokenGate(true);
+                } catch (error) {
+                    showNotification(error.message);
+                }
+            });
+
+            document.getElementById('cancelAddToken')?.addEventListener('click', () => {
+                form?.reset();
+                form?.classList.add('hidden');
+            });
+
+            form?.addEventListener('submit', addToken);
+            document.querySelectorAll('.js-copy-token').forEach(button => {
+                button.addEventListener('click', () => copyToken(Number(button.dataset.index)));
+            });
+            document.querySelectorAll('.js-token-details').forEach(button => {
+                button.addEventListener('click', () => showTokenDetails(Number(button.dataset.index)));
+            });
+            document.querySelectorAll('.js-delete-token').forEach(button => {
+                button.addEventListener('click', () => deleteToken(Number(button.dataset.index)));
+            });
+        }
+
+        async function loadTokensPage() {
+            renderSkeleton('tokens');
+            try {
+                const access = await requestJson('/api/tokens/auth-status');
+                if (access.authorized) await renderTokens();
+                else showTokenGate(access.passwordConfigured === true);
+            } catch (error) {
+                renderPageError(error, loadTokensPage);
             }
         }
 
         async function addToken(event) {
             event.preventDefault();
             const input = document.getElementById('newToken');
+            const errorElement = document.getElementById('addTokenError');
+            const submit = document.getElementById('addTokenSubmit');
             const token = input.value.trim();
+            if (errorElement) errorElement.hidden = true;
             if (!/^\d+:[A-Za-z0-9_-]+$/.test(token)) {
-                showNotification('Enter a valid Telegram bot token.');
+                if (errorElement) {
+                    errorElement.innerHTML = `${icon('i-alert')}That does not look like a bot token. It should look like <code>123456789:AAH…</code>`;
+                    errorElement.hidden = false;
+                }
+                input.setAttribute('aria-invalid', 'true');
                 input.focus();
                 return;
             }
-            const submit = document.getElementById('addTokenSubmit');
+            input.removeAttribute('aria-invalid');
             submit.disabled = true;
             try {
                 const data = await requestJson('/api/tokens', {
@@ -572,7 +1112,10 @@
                 showNotification(data.message || 'Bot token added.');
                 await renderTokens();
             } catch (error) {
-                showNotification(error.message);
+                if (errorElement) {
+                    errorElement.innerHTML = `${icon('i-alert')}${escapeHtml(error.message)}`;
+                    errorElement.hidden = false;
+                }
             } finally {
                 submit.disabled = false;
             }
@@ -604,67 +1147,90 @@
         function showTokenDetails(index) {
             const bot = currentTokens[index];
             if (!bot) return;
+            const previouslyFocused = document.activeElement;
+
             const backdrop = document.createElement('div');
-            backdrop.className = 'ri-modal-backdrop';
+            backdrop.className = 'modal-backdrop';
             backdrop.setAttribute('role', 'presentation');
+
             const modal = document.createElement('section');
-            modal.className = 'ri-modal';
+            modal.className = 'pane pane-solid modal-card';
             modal.setAttribute('role', 'dialog');
             modal.setAttribute('aria-modal', 'true');
             modal.setAttribute('aria-labelledby', 'tokenModalTitle');
+
             const title = document.createElement('h2');
             title.id = 'tokenModalTitle';
             title.textContent = bot.botName || `Bot Instance ${index + 1}`;
+
             const description = document.createElement('p');
-            description.textContent = `Telegram bot instance ${index + 1}. Its authentication token remains masked unless you choose to copy it.`;
+            description.className = 'pane-note';
+            description.textContent = `Telegram bot instance ${index + 1}. Its authentication token stays masked unless you choose to copy it.`;
+
             const close = document.createElement('button');
-            close.className = 'ri-button primary';
             close.type = 'button';
+            close.className = 'btn btn-primary';
             close.textContent = 'Close';
-            close.addEventListener('click', () => backdrop.remove());
+
+            const dismiss = () => {
+                backdrop.style.opacity = '0';
+                window.setTimeout(() => backdrop.remove(), 200);
+                if (previouslyFocused instanceof HTMLElement) previouslyFocused.focus();
+            };
+
+            close.addEventListener('click', dismiss);
             backdrop.addEventListener('click', event => {
-                if (event.target === backdrop) backdrop.remove();
+                if (event.target === backdrop) dismiss();
             });
+            backdrop.addEventListener('keydown', event => {
+                if (event.key === 'Escape') {
+                    event.preventDefault();
+                    dismiss();
+                }
+                if (event.key === 'Tab') {
+                    event.preventDefault();
+                    close.focus();
+                }
+            });
+
             modal.append(title, description, close);
             backdrop.append(modal);
             document.body.append(backdrop);
+            requestAnimationFrame(() => {
+                backdrop.style.opacity = '1';
+                modal.style.transform = 'none';
+            });
             close.focus();
         }
 
+        /* ------------------------------------------------------------------
+           Boot
+           ------------------------------------------------------------------ */
+
         async function initializeManagementPage() {
-            const loader = document.getElementById('loader');
-            try {
-                if (!pageDetails[page]) throw new Error('This dashboard page is not available.');
-                updateActiveNav(page);
-                if (page === 'dashboard') {
-                    await loadBotData();
-                    await renderDashboard();
-                    let uptimeSeconds = Number(botData?.uptime?.seconds) || 0;
-                    const uptimeDisplay = document.getElementById('uptimeDisplay');
-                    if (uptimeDisplay) {
-                        window.setInterval(() => {
-                            uptimeSeconds += 1;
-                            uptimeDisplay.textContent = convertTime(uptimeSeconds * 1000);
-                        }, 1000);
-                    }
-                } else if (page === 'commands') {
-                    const data = await requestJson('/api/commands');
-                    renderCommands(data);
-                } else if (page === 'events') {
-                    const data = await requestJson('/api/events');
-                    renderEvents(data);
-                } else {
-                    const access = await requestJson('/api/tokens/auth-status');
-                    if (access.authorized) await renderTokens();
-                    else showTokenGate(access.passwordConfigured === true);
-                }
-            } catch (error) {
-                document.getElementById('mainContent').innerHTML =
-                    `<div class="ri-load-error" role="alert">${escapeHtml(error.message || 'Could not load this page.')}</div>`;
-            } finally {
-                if (loader) loader.hidden = true;
+            updateActiveNav(page);
+            document.title = `${pageDetails[page].title} · Esha Bot`;
+
+            if (page === 'dashboard') {
+                await renderDashboard();
+            } else if (page === 'commands') {
+                await loadCommandsPage();
+            } else if (page === 'events') {
+                await loadEventsPage();
+            } else {
+                await loadTokensPage();
             }
         }
+
+        document.addEventListener('keydown', event => {
+            if (event.key === '/' && !/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName || '')) {
+                const search = document.getElementById('commandSearch');
+                if (search) {
+                    event.preventDefault();
+                    search.focus();
+                }
+            }
+        });
 
         document.addEventListener('DOMContentLoaded', initializeManagementPage);
     </script>
