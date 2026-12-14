@@ -65,6 +65,9 @@ export function webview(log) {
   app.get('/tokens.html', (req, res) => {
     res.sendFile(dashboardPath);
   });
+  app.get('/index.html', (req, res) => {
+    res.sendFile(dashboardPath);
+  });
   app.get('/common.js', (req, res) => {
     res.sendFile(commonJsPath);
   });
