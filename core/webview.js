@@ -49,7 +49,7 @@ export function webview(log) {
   const commonJsPath = path.join(process.cwd(), 'core', 'dashboard', 'common.js');
   const commonCssPath = path.join(process.cwd(), 'core', 'dashboard', 'common.css');
   const dashboardCssPath = path.join(process.cwd(), 'core', 'dashboard', 'dashboard.css');
-  // Routes
+  
   app.get('/', (req, res) => {
     res.redirect('/dashboard.html');
   });
